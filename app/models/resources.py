@@ -1,4 +1,5 @@
 from datetime import datetime
+from decimal import Decimal
 from sqlalchemy import DateTime, Numeric, String, func
 from app.models.base import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -13,7 +14,9 @@ class ResourcesOrm(Base):
     name: Mapped[str] = mapped_column(String(100))
     resource_type: Mapped[str]
     capacity: Mapped[int]
-    price_per_hour: Mapped[Numeric]
+    price_per_hour: Mapped[Decimal] = mapped_column(
+        Numeric(10, 2)
+    )
     is_active: Mapped[bool] = mapped_column(default=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
