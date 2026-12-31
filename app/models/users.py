@@ -2,6 +2,7 @@ from datetime import datetime
 from sqlalchemy import DateTime, String, func
 from app.models.base import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from app.models.bookings import BookingsOrm
 
 
 class UsersOrm(Base):
@@ -14,4 +15,9 @@ class UsersOrm(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now()
+    )
+
+    users_bookings: Mapped[list['BookingsOrm']]=relationship(
+        foreign_keys='BookingsOrm.user_id',
+        back_populates='user'
     )
