@@ -2,6 +2,7 @@ from datetime import datetime
 from sqlalchemy import DateTime, ForeignKey, Numeric, func
 from app.models.base import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from app.models.resources import ResourcesOrm
 from app.models.users import UsersOrm
 
 
@@ -23,4 +24,9 @@ class BookingsOrm(Base):
     user: Mapped['UsersOrm']=relationship(
         foreign_keys='user_id',
         back_populates='users_bookings'
+    )
+
+    resource: Mapped['ResourcesOrm']=relationship(
+        foreign_keys='resource_id',
+        back_populates='resources_bookings'
     )
