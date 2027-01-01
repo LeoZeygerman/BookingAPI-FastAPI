@@ -16,7 +16,7 @@ class ReviewsForUser(BaseModel):
     resource_id: int
     booking_id: int
     rating: int
-    comment: str
+    comment: str | None
     created_at: datetime
 
 
@@ -28,7 +28,7 @@ class UserRole(str, Enum):
 class CreateUser(BaseModel):
     name: str=Field(min_length=2, max_length=100)
     email: EmailStr=Field(max_length=255)
-    role: UserRole.CLIENT
+    role: UserRole = UserRole.CLIENT
     admin_code: str | None = None
 
 
@@ -43,5 +43,5 @@ class ResponseUser(BaseModel):
 
 
 class UpdateUser(BaseModel):
-    name: str | None=None
-    email: str | None=None
+    name: str | None=Field(min_length=2, max_length=100)
+    email: EmailStr | None=Field(max_length=255)
