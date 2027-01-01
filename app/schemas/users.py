@@ -40,3 +40,8 @@ class ResponseUser(BaseModel):
     created_at: datetime
     user_bookings: list[BookingsForUser]
     users_reviews: list[ReviewsForUser]
+
+
+class UpdateUser(BaseModel):
+    name: str | None=None
+    email: str | None=None
